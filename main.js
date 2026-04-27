@@ -59,16 +59,28 @@ function displayNumbers(numbers) {
     const numbersDiv = document.createElement('div');
     numbersDiv.classList.add('numbers');
 
+    // Main 6 numbers
     for (let i = 0; i < 6; i++) {
         const numberDiv = document.createElement('div');
         numberDiv.classList.add('number');
         numberDiv.textContent = numbers[i];
-        numbersDiv.style.backgroundColor = getNumberColor(numbers[i]);
-        numbersDiv.style.color = '#fff'; // Always white for better contrast on colored balls
-        numbersDiv.style.textShadow = '1px 1px 1px rgba(0,0,0,0.5)';
+        numberDiv.style.backgroundColor = getNumberColor(numbers[i]);
+        numberDiv.style.color = '#fff';
+        numberDiv.style.textShadow = '1px 1px 1px rgba(0,0,0,0.5)';
         numbersDiv.appendChild(numberDiv);
     }
 
+    // Plus sign
+    const plusSpan = document.createElement('span');
+    plusSpan.textContent = '+';
+    plusSpan.style.display = 'flex';
+    plusSpan.style.alignItems = 'center';
+    plusSpan.style.margin = '0 5px';
+    plusSpan.style.fontSize = '1.2rem';
+    plusSpan.style.fontWeight = 'bold';
+    numbersDiv.appendChild(plusSpan);
+
+    // Bonus number
     const bonusNumberDiv = document.createElement('div');
     bonusNumberDiv.classList.add('bonus-number');
     bonusNumberDiv.textContent = numbers[6];
@@ -81,11 +93,11 @@ function displayNumbers(numbers) {
     resultsContainer.appendChild(resultSet);
 }
 
-// Traditional Lotto ball colors based on number range
+// South Korea Lotto Standard Ball Colors
 function getNumberColor(num) {
-    if (num <= 10) return '#fbc400'; // Yellow
-    if (num <= 20) return '#69c8f2'; // Blue
-    if (num <= 30) return '#ff7272'; // Red
-    if (num <= 40) return '#aaa';    // Grey
-    return '#b0d840';                // Green
+    if (num <= 10) return '#fbc400'; // 1~10: Yellow
+    if (num <= 20) return '#69c8f2'; // 11~20: Blue
+    if (num <= 30) return '#ff7272'; // 21~30: Red
+    if (num <= 40) return '#aaaaaa'; // 31~40: Grey
+    return '#b0d840';                // 41~45: Green
 }

@@ -80,9 +80,10 @@ body {
 
 .result-set {
     margin-bottom: 1rem;
-    background-color: var(--result-set-bg);
+    background-color: rgba(0, 0, 0, 0.2);
     padding: 1rem;
     border-radius: 5px;
+    color: white;
 }
 
 .numbers {
