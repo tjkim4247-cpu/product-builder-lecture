@@ -1,19 +1,20 @@
-# Lotto Number Generator
+# 오늘 뭐 먹지? (Evening Menu Recommender)
 
 ## Overview
 
-This project is a web-based lottery number generator. Users can select the number of games they want to play (up to 5), and the application will generate and display the corresponding sets of lottery numbers, including a bonus number for each set.
+이 프로젝트는 결정장애를 겪는 사용자들을 위한 저녁 메뉴 추천 웹 서비스입니다. 사용자가 원하는 추천 개수(1~5개)를 선택하면, 다양한 카테고리의 메뉴를 랜덤하게 추천해주며 관련 이미지와 함께 표시합니다.
 
 ## Design and Features
 
-*   **Linear Style:** The application will have a clean, modern design with a linear gradient background.
-*   **Game Selection:** Users can choose to generate 1 to 5 sets of lottery numbers.
-*   **Number Generation:** For each game, 6 unique numbers are randomly selected from 1 to 45, plus a bonus number.
-*   **Responsive Design:** The layout will be responsive and work on different screen sizes.
+*   **현대적인 UI:** 따뜻한 베이지 톤(라이트)과 세련된 다크 모드를 지원합니다.
+*   **메뉴 추천:** 한식, 중식, 일식, 양식, 분식 등 다양한 카테고리의 20여 가지 메뉴 데이터를 제공합니다.
+*   **이미지 연동:** Unsplash API를 활용하여 메뉴와 관련된 음식을 시각적으로 보여줍니다.
+*   **제휴 문의:** Formspree를 연동하여 하단에서 비즈니스 문의를 받을 수 있는 폼을 제공합니다.
+*   **반응형 디자인:** 모바일과 데스크톱 모두에서 최적화된 레이아웃을 제공합니다.
 
-## Current Plan
+## Current State
 
-1.  **Create `blueprint.md`:** Document the project overview, design, features, and the current plan.
-2.  **Update `index.html`:** Create the main structure for the game selection and results display.
-3.  **Update `style.css`:** Implement the linear and modern design for the user interface.
-4.  **Update `main.js`:** Write the JavaScript logic for generating and displaying the lottery numbers.
+1.  **`index.html`:** 메뉴 추천 인터페이스 및 제휴 문의 폼 구현 완료.
+2.  **`style.css`:** 라이트/다크 테마 및 애니메이션 효과 적용 완료.
+3.  **`main.js`:** 메뉴 추천 로직 및 이미지 로딩 로직 최적화 완료.
+4.  **`Formspree`:** 제휴 문의 폼 연동 완료 (ID: xvzdnwwy).

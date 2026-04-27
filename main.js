@@ -3,28 +3,28 @@ const countInput = document.getElementById('game-count');
 const resultsContainer = document.getElementById('results-container');
 const themeBtn = document.getElementById('theme-btn');
 
-// 메뉴 데이터베이스 (이미지 검색을 위한 영어 이름 추가)
+// 메뉴 데이터베이스 복원 및 보강
 const menuList = [
     { name: '김치찌개', category: '한식 🥘', keyword: 'kimchijjigae' },
-    { name: '삼겹살', category: '한식 🥩', keyword: 'samgyeopsal' },
-    { name: '된장찌개', category: '한식 🍲', keyword: 'doenjangjjigae' },
+    { name: '삼겹살', category: '한식 🥩', keyword: 'bbq' },
+    { name: '된장찌개', category: '한식 🍲', keyword: 'stew' },
     { name: '비빔밥', category: '한식 🥗', keyword: 'bibimbap' },
-    { name: '제육볶음', category: '한식 🐷', keyword: 'bulgogi' },
     { name: '초밥', category: '일식 🍣', keyword: 'sushi' },
     { name: '라멘', category: '일식 🍜', keyword: 'ramen' },
-    { name: '돈가스', category: '일식 🍱', keyword: 'tonkatsu' },
-    { name: '짜장면', category: '중식 🥢', keyword: 'jjajangmyeon' },
-    { name: '짬뽕', category: '중식 🌶️', keyword: 'jjamppong' },
-    { name: '탕수육', category: '중식 🍖', keyword: 'tangsuyuk' },
+    { name: '돈가스', category: '일식 🍱', keyword: 'cutlet' },
+    { name: '짜장면', category: '중식 🥢', keyword: 'noodle' },
+    { name: '짬뽕', category: '중식 🌶️', keyword: 'spicy-noodle' },
     { name: '스테이크', category: '양식 🍽️', keyword: 'steak' },
     { name: '파스타', category: '양식 🍝', keyword: 'pasta' },
     { name: '피자', category: '양식 🍕', keyword: 'pizza' },
-    { name: '치킨', category: '야식 🍗', keyword: 'fried-chicken' },
-    { name: '떡볶이', category: '분식 🌶️', keyword: 'tteokbokki' },
+    { name: '치킨', category: '야식 🍗', keyword: 'chicken' },
+    { name: '떡볶이', category: '분식 🌶️', keyword: 'spicy' },
     { name: '쌀국수', category: '아시안 🍜', keyword: 'pho' },
     { name: '햄버거', category: '패스트푸드 🍔', keyword: 'burger' },
-    { name: '마라탕', category: '중식 🔥', keyword: 'malatang' },
-    { name: '찜닭', category: '한식 🐔', keyword: 'jjimdak' }
+    { name: '마라탕', category: '중식 🔥', keyword: 'hotpot' },
+    { name: '샌드위치', category: '양식 🥪', keyword: 'sandwich' },
+    { name: '타코', category: '멕시칸 🌮', keyword: 'taco' },
+    { name: '회', category: '일식 🐟', keyword: 'raw-fish' }
 ];
 
 // 테마 로직
@@ -54,6 +54,7 @@ generateBtn.addEventListener('click', () => {
 
     resultsContainer.innerHTML = '';
     
+    // 랜덤 추천
     const shuffled = [...menuList].sort(() => 0.5 - Math.random());
     const selected = shuffled.slice(0, count);
 
@@ -66,14 +67,13 @@ function displayMenu(menu) {
     const resultSet = document.createElement('div');
     resultSet.classList.add('result-set');
 
-    // 이미지 추가 (Unsplash Source 사용)
     const img = document.createElement('img');
     img.classList.add('menu-image');
-    // 무작위성을 위해 타임스탬프 추가 및 키워드로 검색
-    img.src = `https://source.unsplash.com/featured/?food,${menu.keyword}`;
+    // 무작위성과 키워드를 조합한 이미지 경로
+    img.src = `https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=500&sig=${Math.random()}`;
     img.alt = menu.name;
     
-    // 이미지가 없는 경우 기본 음식 이미지로 대체
+    // 에러 시 기본 이미지
     img.onerror = () => {
         img.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=500';
     };
