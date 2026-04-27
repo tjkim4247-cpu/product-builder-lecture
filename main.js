@@ -1,103 +1,81 @@
 const generateBtn = document.getElementById('generate-btn');
-const gameCountInput = document.getElementById('game-count');
+const countInput = document.getElementById('game-count');
 const resultsContainer = document.getElementById('results-container');
 const themeBtn = document.getElementById('theme-btn');
 
-// Theme Logic
+// 메뉴 데이터베이스
+const menuList = [
+    { name: '김치찌개', category: '한식 🥘' },
+    { name: '삼겹살', category: '한식 🥩' },
+    { name: '된장찌개', category: '한식 🍲' },
+    { name: '비빔밥', category: '한식 🥗' },
+    { name: '제육볶음', category: '한식 🐷' },
+    { name: '초밥', category: '일식 🍣' },
+    { name: '라멘', category: '일식 🍜' },
+    { name: '돈가스', category: '일식 🍱' },
+    { name: '짜장면', category: '중식 🥢' },
+    { name: '짬뽕', category: '중식 🌶️' },
+    { name: '탕수육', category: '중식 🍖' },
+    { name: '스테이크', category: '양식 🍽️' },
+    { name: '파스타', category: '양식 🍝' },
+    { name: '피자', category: '양식 🍕' },
+    { name: '치킨', category: '야식 🍗' },
+    { name: '떡볶이', category: '분식 🌶️' },
+    { name: '쌀국수', category: '아시안 🍜' },
+    { name: '햄버거', category: '패스트푸드 🍔' },
+    { name: '마라탕', category: '중식 🔥' },
+    { name: '찜닭', category: '한식 🐔' }
+];
+
+// 테마 로직
 const currentTheme = localStorage.getItem('theme') || 'light';
 document.documentElement.setAttribute('data-theme', currentTheme);
 updateThemeButton(currentTheme);
 
 themeBtn.addEventListener('click', () => {
     let theme = document.documentElement.getAttribute('data-theme');
-    if (theme === 'dark') {
-        theme = 'light';
-    } else {
-        theme = 'dark';
-    }
+    theme = (theme === 'dark') ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     updateThemeButton(theme);
 });
 
 function updateThemeButton(theme) {
-    themeBtn.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+    themeBtn.textContent = (theme === 'dark') ? '라이트 모드' : '다크 모드';
 }
 
-// Lotto Logic
+// 메뉴 추천 로직
 generateBtn.addEventListener('click', () => {
-    const gameCount = parseInt(gameCountInput.value);
-    if (gameCount < 1 || gameCount > 5) {
-        alert('Please enter a number between 1 and 5.');
+    const count = parseInt(countInput.value);
+    if (count < 1 || count > 5) {
+        alert('1에서 5 사이의 숫자를 입력해주세요.');
         return;
     }
 
     resultsContainer.innerHTML = '';
+    
+    // 무작위로 메뉴 섞기
+    const shuffled = [...menuList].sort(() => 0.5 - Math.random());
+    const selected = shuffled.slice(0, count);
 
-    for (let i = 0; i < gameCount; i++) {
-        const numbers = generateLottoNumbers();
-        displayNumbers(numbers);
-    }
+    selected.forEach(menu => {
+        displayMenu(menu);
+    });
 });
 
-function generateLottoNumbers() {
-    const numbers = new Set();
-    while (numbers.size < 7) {
-        const randomNumber = Math.floor(Math.random() * 45) + 1;
-        numbers.add(randomNumber);
-    }
-    // Sort the first 6 numbers, then add the bonus
-    const mainNumbers = Array.from(numbers).slice(0, 6).sort((a, b) => a - b);
-    const bonusNumber = Array.from(numbers)[6];
-    return [...mainNumbers, bonusNumber];
-}
-
-function displayNumbers(numbers) {
+function displayMenu(menu) {
     const resultSet = document.createElement('div');
     resultSet.classList.add('result-set');
 
-    const numbersDiv = document.createElement('div');
-    numbersDiv.classList.add('numbers');
+    const nameSpan = document.createElement('span');
+    nameSpan.classList.add('menu-name');
+    nameSpan.textContent = menu.name;
 
-    // Main 6 numbers
-    for (let i = 0; i < 6; i++) {
-        const numberDiv = document.createElement('div');
-        numberDiv.classList.add('number');
-        numberDiv.textContent = numbers[i];
-        numberDiv.style.backgroundColor = getNumberColor(numbers[i]);
-        numberDiv.style.color = '#fff';
-        numberDiv.style.textShadow = '1px 1px 1px rgba(0,0,0,0.5)';
-        numbersDiv.appendChild(numberDiv);
-    }
+    const categorySpan = document.createElement('span');
+    categorySpan.classList.add('menu-category');
+    categorySpan.textContent = menu.category;
 
-    // Plus sign
-    const plusSpan = document.createElement('span');
-    plusSpan.textContent = '+';
-    plusSpan.style.display = 'flex';
-    plusSpan.style.alignItems = 'center';
-    plusSpan.style.margin = '0 5px';
-    plusSpan.style.fontSize = '1.2rem';
-    plusSpan.style.fontWeight = 'bold';
-    numbersDiv.appendChild(plusSpan);
-
-    // Bonus number
-    const bonusNumberDiv = document.createElement('div');
-    bonusNumberDiv.classList.add('bonus-number');
-    bonusNumberDiv.textContent = numbers[6];
-    bonusNumberDiv.style.backgroundColor = getNumberColor(numbers[6]);
-    bonusNumberDiv.style.color = '#fff';
-    bonusNumberDiv.style.textShadow = '1px 1px 1px rgba(0,0,0,0.5)';
-    numbersDiv.appendChild(bonusNumberDiv);
-
-    resultSet.appendChild(numbersDiv);
+    resultSet.appendChild(nameSpan);
+    resultSet.appendChild(categorySpan);
     resultsContainer.appendChild(resultSet);
-}
-
-// South Korea Lotto Standard Ball Colors
-function getNumberColor(num) {
-    if (num <= 10) return '#fbc400'; // 1~10: Yellow
-    if (num <= 20) return '#69c8f2'; // 11~20: Blue
-    if (num <= 30) return '#ff7272'; // 21~30: Red
-    if (num <= 40) return '#aaaaaa'; // 31~40: Grey
-    return '#b0d840';                // 41~45: Green
 }

@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lotto Number Generator</title>
+    <title>오늘 뭐 먹지? - 저녁 메뉴 추천</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <div class="theme-toggle">
-            <button id="theme-btn">Dark Mode</button>
+            <button id="theme-btn">다크 모드</button>
         </div>
-        <h1>Lotto Number Generator</h1>
+        <h1>🍴 오늘 뭐 먹지?</h1>
+        <p>결정장애를 위한 저녁 메뉴 추천 서비스</p>
         <div class="game-selection">
-            <label for="game-count">Number of games (1-5):</label>
+            <label for="game-count">추천 메뉴 개수:</label>
             <input type="number" id="game-count" min="1" max="5" value="1">
-            <button id="generate-btn">Generate Numbers</button>
+            <button id="generate-btn">메뉴 추천받기!</button>
         </div>
         <div id="results-container"></div>
     </div>
