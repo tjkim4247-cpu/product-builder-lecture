@@ -1,1 +1,66 @@
-/* Add styles here */
+body {
+    font-family: sans-serif;
+    background: linear-gradient(to right, #4A00E0, #8E2DE2);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.game-selection {
+    margin-bottom: 2rem;
+}
+
+#generate-btn {
+    margin-left: 1rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    background: #8E2DE2;
+    color: white;
+    cursor: pointer;
+}
+
+.result-set {
+    margin-bottom: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+.numbers {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.number, .bonus-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.number {
+    background: white;
+    color: #4A00E0;
+}
+
+.bonus-number {
+    background: #FFD700;
+    color: #333;
+}
